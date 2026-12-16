@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "id": "tasks",
+  "title": "Today",
+  "stateVersion": 1,
+  "theme": {
+    "scheme": "light",
+    "background": "#F4F0E6",
+    "surface": "#FFFCF5",
+    "text": "#25211B",
+    "muted": "#7B7365",
+    "accent": "#2D4B9E",
+    "accentText": "#FFFFFF",
+    "border": "#E3DACA",
+    "font": "serif",
+    "radius": 12
+  },
+  "state": {
+    "filter": "open",
+    "draft": "",
+    "tasks": [
+      {
+        "id": "t1",
+        "title": "Draft the mobile proposal",
+        "project": "Mana Mobile",
+        "done": true
+      },
+      {
+        "id": "t2",
+        "title": "Prototype the native renderer",
+        "project": "Mana Mobile",
+        "done": false
+      },
+      {
+        "id": "t3",
+        "title": "Check it on the Android emulator",
+        "project": "Mana Mobile",
+        "done": false
+      },
+      {
+        "id": "t4",
+        "title": "Review the storyboard shots",
+        "project": "First Light",
+        "done": false
+      },
+      {
+        "id": "t5",
+        "title": "Pick a narrator voice",
+        "project": "First Light",
+        "done": true
+      },
+      {
+        "id": "t6",
+        "title": "Book the dentist",
+        "project": "Personal",
+        "done": false
+      }
+    ]
+  },
+  "root": {
+    "type": "stack",
+    "paddingX": 20,
+    "gap": 18,
+    "children": [
+      {
+        "type": "stack",
+        "gap": 2,
+        "children": [
+          {
+            "type": "text",
+            "variant": "label",
+            "value": "Wednesday"
+          },
+          {
+            "type": "text",
+            "variant": "display",
+            "value": "Today"
+          }
+        ]
+      },
+      {
+        "type": "stack",
+        "padding": 16,
+        "gap": 10,
+        "background": "surface",
+        "radius": 14,
+        "borderWidth": 1,
+        "children": [
+          {
+            "type": "stack",
+            "direction": "row",
+            "justify": "between",
+            "align": "center",
+            "children": [
+              {
+                "type": "text",
+                "variant": "headline",
+                "value": "{{state.tasks | countTrue:done}} of {{state.tasks | count}} done"
+              },
+              {
+                "type": "badge",
+                "tone": "accent",
+                "label": "{{state.tasks | countFalse:done}} left"
+              }
+            ]
+          },
+          {
+            "type": "progress",
+            "value": "{{state.tasks | countTrue:done}}",
+            "max": "{{state.tasks | count}}"
+          }
+        ]
+      },
+      {
+        "type": "segmented",
+        "bind": "state.filter",
+        "options": [
+          {
+            "label": "Open",
+            "value": "open"
+          },
+          {
+            "label": "Done",
+            "value": "done"
+          },
+          {
+            "label": "All",
+            "value": "all"
+          }
+        ]
+      },
+      {
+        "type": "stack",
+        "direction": "row",
+        "gap": 10,
+        "align": "center",
+        "children": [
+          {
+            "type": "input",
+            "flex": 1,
+            "bind": "state.draft",
+            "placeholder": "Add a task",
+            "submit": {
+              "type": "sequence",
+              "when": {
+                "path": "state.draft",
+                "empty": false
+              },
+              "actions": [
+                {
+                  "type": "append",
+                  "path": "state.tasks",
+                  "value": {
+                    "id": {
+                      "$fn": "id"
+                    },
+                    "title": {
+                      "$": "state.draft"
+                    },
+                    "project": "Inbox",
+                    "done": false
+                  }
+                },
+                {
+                  "type": "set",
+                  "path": "state.draft",
+                  "value": ""
+                },
+                {
+                  "type": "toast",
+                  "message": "Added to Inbox"
+                }
+              ]
+            }
+          },
+          {
+            "type": "button",
+            "label": "Add",
+            "disabled": {
+              "path": "state.draft",
+              "empty": true
+            },
+            "action": {
+              "type": "sequence",
+              "actions": [
+                {
+                  "type": "append",
+                  "path": "state.tasks",
+                  "value": {
+                    "id": {
+                      "$fn": "id"
+                    },
+                    "title": {
+                      "$": "state.draft"
+                    },
+                    "project": "Inbox",
+                    "done": false
+                  }
+                },
+                {
+                  "type": "set",
+                  "path": "state.draft",
+                  "value": ""
+                },
+                {
+                  "type": "toast",
+                  "message": "Added to Inbox"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "items": "state.tasks",
+        "gap": 8,
+        "groupBy": "project",
+        "where": {
+          "any": [
+            {
+              "path": "state.filter",
+              "equals": "all"
+            },
+            {
+              "all": [
+                {
+                  "path": "state.filter",
+                  "equals": "open"
+                },
+                {
+                  "path": "item.done",
+                  "truthy": false
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "path": "state.filter",
+                  "equals": "done"
+                },
+                {
+                  "path": "item.done",
+                  "truthy": true
+                }
+              ]
+            }
+          ]
+        },
+        "header": {
+          "type": "text",
+          "variant": "label",
+          "marginTop": 4,
+          "value": "{{group.key}} · {{group.count}}"
+        },
+        "template": {
+          "type": "stack",
+          "direction": "row",
+          "align": "center",
+          "gap": 10,
+          "paddingY": 12,
+          "paddingLeft": 14,
+          "paddingRight": 6,
+          "background": "surface",
+          "radius": 12,
+          "borderWidth": 1,
+          "children": [
+            {
+              "type": "checkbox",
+              "flex": 1,
+              "bind": "item.done",
+              "label": "{{item.title}}",
+              "strikeWhenChecked": true
+            },
+            {
+              "type": "button",
+              "variant": "ghost",
+              "size": "sm",
+              "icon": "✕",
+              "label": "",
+              "color": "muted",
+              "action": {
+                "type": "remove",
+                "path": "item"
+              }
+            }
+          ]
+        },
+        "empty": {
+          "type": "stack",
+          "padding": 28,
+          "align": "center",
+          "children": [
+            {
+              "type": "text",
+              "variant": "callout",
+              "color": "muted",
+              "value": "Nothing here."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

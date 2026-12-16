@@ -1,0 +1,730 @@
+{
+  "version": 1,
+  "id": "habits",
+  "title": "Habits",
+  "stateVersion": 1,
+  "theme": {
+    "scheme": "light",
+    "background": "#F3F5F1",
+    "surface": "#FFFFFF",
+    "text": "#1E2420",
+    "muted": "#6B746D",
+    "accent": "#2F7A55",
+    "accentText": "#FFFFFF",
+    "border": "#DCE3DD",
+    "font": "system",
+    "radius": 12
+  },
+  "state": {
+    "filter": "all",
+    "draft": "",
+    "habits": [
+      {
+        "id": "h1",
+        "name": "Morning walk",
+        "note": "20 min",
+        "week": [
+          {
+            "id": "d0",
+            "d": "M",
+            "done": true
+          },
+          {
+            "id": "d1",
+            "d": "T",
+            "done": true
+          },
+          {
+            "id": "d2",
+            "d": "W",
+            "done": true
+          },
+          {
+            "id": "d3",
+            "d": "T",
+            "done": true
+          },
+          {
+            "id": "d4",
+            "d": "F",
+            "done": false
+          },
+          {
+            "id": "d5",
+            "d": "S",
+            "done": true
+          }
+        ],
+        "today": true,
+        "streak": 5
+      },
+      {
+        "id": "h2",
+        "name": "Read 10 pages",
+        "note": "Before bed",
+        "week": [
+          {
+            "id": "d0",
+            "d": "M",
+            "done": true
+          },
+          {
+            "id": "d1",
+            "d": "T",
+            "done": false
+          },
+          {
+            "id": "d2",
+            "d": "W",
+            "done": true
+          },
+          {
+            "id": "d3",
+            "d": "T",
+            "done": true
+          },
+          {
+            "id": "d4",
+            "d": "F",
+            "done": true
+          },
+          {
+            "id": "d5",
+            "d": "S",
+            "done": true
+          }
+        ],
+        "today": false,
+        "streak": 4
+      },
+      {
+        "id": "h3",
+        "name": "No phone after 10",
+        "note": "Screens off",
+        "week": [
+          {
+            "id": "d0",
+            "d": "M",
+            "done": false
+          },
+          {
+            "id": "d1",
+            "d": "T",
+            "done": false
+          },
+          {
+            "id": "d2",
+            "d": "W",
+            "done": true
+          },
+          {
+            "id": "d3",
+            "d": "T",
+            "done": false
+          },
+          {
+            "id": "d4",
+            "d": "F",
+            "done": true
+          },
+          {
+            "id": "d5",
+            "d": "S",
+            "done": true
+          }
+        ],
+        "today": false,
+        "streak": 2
+      },
+      {
+        "id": "h4",
+        "name": "Drink 2 L water",
+        "note": "Through the day",
+        "week": [
+          {
+            "id": "d0",
+            "d": "M",
+            "done": true
+          },
+          {
+            "id": "d1",
+            "d": "T",
+            "done": true
+          },
+          {
+            "id": "d2",
+            "d": "W",
+            "done": true
+          },
+          {
+            "id": "d3",
+            "d": "T",
+            "done": true
+          },
+          {
+            "id": "d4",
+            "d": "F",
+            "done": true
+          },
+          {
+            "id": "d5",
+            "d": "S",
+            "done": true
+          }
+        ],
+        "today": true,
+        "streak": 7
+      },
+      {
+        "id": "h5",
+        "name": "Stretch",
+        "note": "10 min",
+        "week": [
+          {
+            "id": "d0",
+            "d": "M",
+            "done": true
+          },
+          {
+            "id": "d1",
+            "d": "T",
+            "done": false
+          },
+          {
+            "id": "d2",
+            "d": "W",
+            "done": false
+          },
+          {
+            "id": "d3",
+            "d": "T",
+            "done": true
+          },
+          {
+            "id": "d4",
+            "d": "F",
+            "done": false
+          },
+          {
+            "id": "d5",
+            "d": "S",
+            "done": false
+          }
+        ],
+        "today": false,
+        "streak": 0
+      }
+    ]
+  },
+  "root": {
+    "type": "stack",
+    "paddingX": 20,
+    "gap": 18,
+    "children": [
+      {
+        "type": "stack",
+        "gap": 2,
+        "children": [
+          {
+            "type": "text",
+            "variant": "label",
+            "value": "Week 51 · Sunday"
+          },
+          {
+            "type": "text",
+            "variant": "display",
+            "value": "Habits"
+          }
+        ]
+      },
+      {
+        "type": "stack",
+        "padding": 16,
+        "gap": 10,
+        "background": "accent",
+        "radius": 16,
+        "children": [
+          {
+            "type": "stack",
+            "direction": "row",
+            "justify": "between",
+            "align": "center",
+            "children": [
+              {
+                "type": "text",
+                "variant": "headline",
+                "color": "accentText",
+                "value": "{{state.habits | countTrue:today}} of {{state.habits | count}} done today"
+              },
+              {
+                "type": "badge",
+                "label": "{{state.habits | countFalse:today}} to go",
+                "color": "accent",
+                "background": "#FFFFFF"
+              }
+            ]
+          },
+          {
+            "type": "progress",
+            "value": "{{state.habits | countTrue:today}}",
+            "max": "{{state.habits | count}}",
+            "color": "#FFFFFF",
+            "track": "rgba(255,255,255,0.3)"
+          },
+          {
+            "type": "text",
+            "variant": "caption",
+            "color": "accentText",
+            "value": "{{state.habits | sum:streak}} streak days across all habits"
+          }
+        ]
+      },
+      {
+        "type": "stack",
+        "direction": "row",
+        "gap": 10,
+        "align": "center",
+        "children": [
+          {
+            "type": "input",
+            "flex": 1,
+            "bind": "state.draft",
+            "placeholder": "Add a habit, e.g. Meditate",
+            "submit": {
+              "type": "sequence",
+              "when": {
+                "path": "state.draft",
+                "empty": false
+              },
+              "actions": [
+                {
+                  "type": "append",
+                  "path": "state.habits",
+                  "value": {
+                    "id": {
+                      "$fn": "id"
+                    },
+                    "name": {
+                      "$": "state.draft"
+                    },
+                    "note": "New habit",
+                    "week": [
+                      {
+                        "id": "d0",
+                        "d": "M",
+                        "done": false
+                      },
+                      {
+                        "id": "d1",
+                        "d": "T",
+                        "done": false
+                      },
+                      {
+                        "id": "d2",
+                        "d": "W",
+                        "done": false
+                      },
+                      {
+                        "id": "d3",
+                        "d": "T",
+                        "done": false
+                      },
+                      {
+                        "id": "d4",
+                        "d": "F",
+                        "done": false
+                      },
+                      {
+                        "id": "d5",
+                        "d": "S",
+                        "done": false
+                      }
+                    ],
+                    "today": false,
+                    "streak": 0
+                  }
+                },
+                {
+                  "type": "set",
+                  "path": "state.draft",
+                  "value": ""
+                },
+                {
+                  "type": "toast",
+                  "message": "Habit added"
+                }
+              ]
+            }
+          },
+          {
+            "type": "button",
+            "label": "Add",
+            "disabled": {
+              "path": "state.draft",
+              "empty": true
+            },
+            "action": {
+              "type": "sequence",
+              "when": {
+                "path": "state.draft",
+                "empty": false
+              },
+              "actions": [
+                {
+                  "type": "append",
+                  "path": "state.habits",
+                  "value": {
+                    "id": {
+                      "$fn": "id"
+                    },
+                    "name": {
+                      "$": "state.draft"
+                    },
+                    "note": "New habit",
+                    "week": [
+                      {
+                        "id": "d0",
+                        "d": "M",
+                        "done": false
+                      },
+                      {
+                        "id": "d1",
+                        "d": "T",
+                        "done": false
+                      },
+                      {
+                        "id": "d2",
+                        "d": "W",
+                        "done": false
+                      },
+                      {
+                        "id": "d3",
+                        "d": "T",
+                        "done": false
+                      },
+                      {
+                        "id": "d4",
+                        "d": "F",
+                        "done": false
+                      },
+                      {
+                        "id": "d5",
+                        "d": "S",
+                        "done": false
+                      }
+                    ],
+                    "today": false,
+                    "streak": 0
+                  }
+                },
+                {
+                  "type": "set",
+                  "path": "state.draft",
+                  "value": ""
+                },
+                {
+                  "type": "toast",
+                  "message": "Habit added"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "segmented",
+        "bind": "state.filter",
+        "options": [
+          {
+            "label": "All",
+            "value": "all"
+          },
+          {
+            "label": "To do",
+            "value": "todo"
+          },
+          {
+            "label": "Done",
+            "value": "done"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "items": "state.habits",
+        "gap": 12,
+        "where": {
+          "any": [
+            {
+              "path": "state.filter",
+              "equals": "all"
+            },
+            {
+              "all": [
+                {
+                  "path": "state.filter",
+                  "equals": "todo"
+                },
+                {
+                  "path": "item.today",
+                  "truthy": false
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "path": "state.filter",
+                  "equals": "done"
+                },
+                {
+                  "path": "item.today",
+                  "truthy": true
+                }
+              ]
+            }
+          ]
+        },
+        "template": {
+          "type": "stack",
+          "padding": 16,
+          "gap": 14,
+          "background": "surface",
+          "radius": 16,
+          "borderWidth": 1,
+          "children": [
+            {
+              "type": "stack",
+              "direction": "row",
+              "align": "center",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "stack",
+                  "flex": 1,
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "variant": "headline",
+                      "value": "{{item.name}}",
+                      "lines": 1
+                    },
+                    {
+                      "type": "text",
+                      "variant": "caption",
+                      "color": "muted",
+                      "value": "{{item.note}} · {{item.streak}}-day streak"
+                    }
+                  ]
+                },
+                {
+                  "type": "button",
+                  "variant": "ghost",
+                  "size": "sm",
+                  "icon": "✕",
+                  "label": "",
+                  "color": "muted",
+                  "action": {
+                    "type": "remove",
+                    "path": "item"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "stack",
+              "direction": "row",
+              "justify": "between",
+              "align": "end",
+              "children": [
+                {
+                  "type": "list",
+                  "items": "item.week",
+                  "as": "day",
+                  "direction": "row",
+                  "gap": 2,
+                  "template": {
+                    "type": "stack",
+                    "align": "center",
+                    "gap": 4,
+                    "action": {
+                      "type": "toggle",
+                      "path": "day.done"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "variant": "caption",
+                        "color": "muted",
+                        "value": "{{day.d}}"
+                      },
+                      {
+                        "type": "stack",
+                        "width": 32,
+                        "height": 32,
+                        "radius": 16,
+                        "background": "accent",
+                        "visible": {
+                          "path": "day.done",
+                          "truthy": true
+                        },
+                        "align": "center",
+                        "justify": "center",
+                        "children": [
+                          {
+                            "type": "text",
+                            "value": "✓",
+                            "color": "accentText",
+                            "weight": "bold",
+                            "size": 14
+                          }
+                        ]
+                      },
+                      {
+                        "type": "stack",
+                        "width": 32,
+                        "height": 32,
+                        "radius": 16,
+                        "background": "background",
+                        "borderWidth": 1.5,
+                        "borderColor": "border",
+                        "visible": {
+                          "path": "day.done",
+                          "truthy": false
+                        }
+                      }
+                    ],
+                    "width": 44,
+                    "minHeight": 60
+                  }
+                },
+                {
+                  "type": "stack",
+                  "align": "center",
+                  "gap": 4,
+                  "action": {
+                    "type": "sequence",
+                    "actions": [
+                      {
+                        "type": "increment",
+                        "path": "item.streak",
+                        "by": 1,
+                        "when": {
+                          "path": "item.today",
+                          "truthy": false
+                        }
+                      },
+                      {
+                        "type": "increment",
+                        "path": "item.streak",
+                        "by": -1,
+                        "when": {
+                          "all": [
+                            {
+                              "path": "item.today",
+                              "truthy": true
+                            },
+                            {
+                              "path": "item.streak",
+                              "gt": 0
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "type": "toast",
+                        "message": "{{item.name}}: done for today",
+                        "when": {
+                          "path": "item.today",
+                          "truthy": false
+                        }
+                      },
+                      {
+                        "type": "toggle",
+                        "path": "item.today"
+                      }
+                    ]
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "variant": "caption",
+                      "color": "muted",
+                      "value": "Today"
+                    },
+                    {
+                      "type": "stack",
+                      "width": 32,
+                      "height": 32,
+                      "radius": 16,
+                      "background": "accent",
+                      "visible": {
+                        "path": "item.today",
+                        "truthy": true
+                      },
+                      "align": "center",
+                      "justify": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "✓",
+                          "color": "accentText",
+                          "weight": "bold",
+                          "size": 14
+                        }
+                      ]
+                    },
+                    {
+                      "type": "stack",
+                      "width": 32,
+                      "height": 32,
+                      "radius": 16,
+                      "background": "background",
+                      "borderWidth": 1.5,
+                      "borderColor": "border",
+                      "visible": {
+                        "path": "item.today",
+                        "truthy": false
+                      }
+                    }
+                  ],
+                  "width": 44,
+                  "minHeight": 60
+                }
+              ]
+            }
+          ]
+        },
+        "empty": {
+          "type": "stack",
+          "padding": 28,
+          "align": "center",
+          "gap": 4,
+          "children": [
+            {
+              "type": "text",
+              "variant": "callout",
+              "color": "muted",
+              "value": "Nothing here."
+            },
+            {
+              "type": "text",
+              "variant": "caption",
+              "color": "muted",
+              "value": "Switch the filter or add a habit."
+            }
+          ]
+        }
+      },
+      {
+        "type": "text",
+        "variant": "caption",
+        "color": "muted",
+        "align": "center",
+        "marginBottom": 24,
+        "value": "Tap a day to mark it. Tap Today to grow the streak."
+      }
+    ]
+  }
+}

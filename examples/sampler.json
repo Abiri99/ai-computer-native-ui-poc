@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "id": "sampler",
+  "title": "Component sampler",
+  "stateVersion": 1,
+  "theme": {
+    "scheme": "dark",
+    "background": "#141311",
+    "surface": "#1F1D1A",
+    "text": "#F1ECE2",
+    "muted": "#9C958A",
+    "accent": "#E0B25C",
+    "accentText": "#1A1712",
+    "border": "#34302B",
+    "font": "system",
+    "radius": 14
+  },
+  "state": {
+    "count": 3,
+    "notify": true,
+    "size": "m",
+    "tags": "design",
+    "name": "",
+    "volume": 0.6,
+    "rows": [
+      {
+        "id": "r1",
+        "label": "Alpha",
+        "score": 82
+      },
+      {
+        "id": "r2",
+        "label": "Bravo",
+        "score": 64
+      },
+      {
+        "id": "r3",
+        "label": "Charlie",
+        "score": 91
+      }
+    ]
+  },
+  "root": {
+    "type": "stack",
+    "paddingX": 20,
+    "gap": 22,
+    "children": [
+      {
+        "type": "text",
+        "variant": "display",
+        "value": "Sampler"
+      },
+      {
+        "type": "text",
+        "variant": "body",
+        "color": "muted",
+        "value": "Every component the renderer ships, in one surface."
+      },
+      {
+        "type": "image",
+        "src": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200",
+        "aspectRatio": 1.8,
+        "radius": 14
+      },
+      {
+        "type": "stack",
+        "direction": "row",
+        "gap": 10,
+        "align": "center",
+        "children": [
+          {
+            "type": "button",
+            "label": "−",
+            "variant": "secondary",
+            "action": {
+              "type": "increment",
+              "path": "state.count",
+              "by": -1
+            }
+          },
+          {
+            "type": "text",
+            "variant": "title",
+            "value": "{{state.count}}",
+            "minHeight": 32
+          },
+          {
+            "type": "button",
+            "label": "+",
+            "action": {
+              "type": "increment",
+              "path": "state.count"
+            }
+          },
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "badge",
+            "tone": "warning",
+            "label": "counter"
+          }
+        ]
+      },
+      {
+        "type": "toggle",
+        "bind": "state.notify",
+        "label": "Notifications"
+      },
+      {
+        "type": "text",
+        "variant": "caption",
+        "value": "Notifications are on.",
+        "visible": {
+          "path": "state.notify",
+          "truthy": true
+        }
+      },
+      {
+        "type": "segmented",
+        "bind": "state.size",
+        "options": [
+          {
+            "label": "S",
+            "value": "s"
+          },
+          {
+            "label": "M",
+            "value": "m"
+          },
+          {
+            "label": "L",
+            "value": "l"
+          }
+        ]
+      },
+      {
+        "type": "chips",
+        "bind": "state.tags",
+        "options": [
+          {
+            "label": "Design",
+            "value": "design"
+          },
+          {
+            "label": "Engineering",
+            "value": "eng"
+          },
+          {
+            "label": "Research",
+            "value": "research"
+          },
+          {
+            "label": "Ops",
+            "value": "ops"
+          }
+        ]
+      },
+      {
+        "type": "input",
+        "label": "Name",
+        "bind": "state.name",
+        "placeholder": "Type to filter the list"
+      },
+      {
+        "type": "divider"
+      },
+      {
+        "type": "list",
+        "items": "state.rows",
+        "gap": 10,
+        "sortBy": {
+          "field": "score",
+          "dir": "desc"
+        },
+        "where": {
+          "path": "item.label",
+          "contains": {
+            "$": "state.name"
+          }
+        },
+        "template": {
+          "type": "stack",
+          "gap": 6,
+          "children": [
+            {
+              "type": "stack",
+              "direction": "row",
+              "justify": "between",
+              "children": [
+                {
+                  "type": "text",
+                  "variant": "callout",
+                  "value": "{{item.label}}"
+                },
+                {
+                  "type": "text",
+                  "variant": "mono",
+                  "color": "muted",
+                  "value": "{{item.score}}"
+                }
+              ]
+            },
+            {
+              "type": "progress",
+              "value": "{{item.score}}",
+              "max": 100,
+              "thickness": 4
+            }
+          ]
+        },
+        "empty": {
+          "type": "text",
+          "variant": "caption",
+          "value": "No matches."
+        }
+      },
+      {
+        "type": "scroll",
+        "horizontal": true,
+        "gap": 10,
+        "children": [
+          {
+            "type": "stack",
+            "width": 140,
+            "padding": 14,
+            "background": "surface",
+            "radius": 12,
+            "shadow": "soft",
+            "children": [
+              {
+                "type": "text",
+                "variant": "headline",
+                "value": "Card 1"
+              },
+              {
+                "type": "text",
+                "variant": "caption",
+                "value": "Horizontal scroll"
+              }
+            ]
+          },
+          {
+            "type": "stack",
+            "width": 140,
+            "padding": 14,
+            "background": "surface",
+            "radius": 12,
+            "shadow": "soft",
+            "children": [
+              {
+                "type": "text",
+                "variant": "headline",
+                "value": "Card 2"
+              },
+              {
+                "type": "text",
+                "variant": "caption",
+                "value": "Swipe sideways"
+              }
+            ]
+          },
+          {
+            "type": "stack",
+            "width": 140,
+            "padding": 14,
+            "background": "surface",
+            "radius": 12,
+            "shadow": "soft",
+            "children": [
+              {
+                "type": "text",
+                "variant": "headline",
+                "value": "Card 3"
+              },
+              {
+                "type": "text",
+                "variant": "caption",
+                "value": "…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "button",
+        "label": "Show a toast",
+        "full": true,
+        "size": "lg",
+        "action": {
+          "type": "toast",
+          "message": "Count is {{state.count}}"
+        }
+      }
+    ]
+  }
+}

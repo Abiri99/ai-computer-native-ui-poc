@@ -1,0 +1,1419 @@
+{
+  "version": 1,
+  "id": "library",
+  "title": "Dashboard",
+  "stateVersion": 1,
+  "layout": "fixed",
+  "theme": {
+    "scheme": "dark",
+    "background": "#0E0F13",
+    "surface": "#181A21",
+    "text": "#F2F3F7",
+    "muted": "#8C93A3",
+    "accent": "#9D8CFF",
+    "accentText": "#0E0F13",
+    "border": "#262A35",
+    "success": "#4ADE80",
+    "danger": "#F87171",
+    "font": "Space Grotesk",
+    "radius": 14,
+    "fonts": {
+      "Space Grotesk": {
+        "400": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj7oUUsj.ttf",
+        "700": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj4PVksj.ttf"
+      },
+      "Inter": {
+        "400": "https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf",
+        "600": "https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZg.ttf",
+        "700": "https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZg.ttf"
+      }
+    }
+  },
+  "state": {
+    "route": "list",
+    "shelf": "all",
+    "query": "",
+    "drawer": false,
+    "adding": false,
+    "confirm": false,
+    "selected": "",
+    "pendingTitle": "",
+    "draft": {
+      "title": "",
+      "author": "",
+      "shelf": "reading"
+    },
+    "goal": 24,
+    "books": [
+      {
+        "id": "b1",
+        "title": "The Left Hand of Darkness: 50th Anniversary Edition",
+        "author": "Ursula K. Le Guin",
+        "shelf": "reading",
+        "done": false,
+        "read": 182,
+        "pages": 304,
+        "color": "#7C5CBF",
+        "initials": "LH",
+        "note": "Genly Ai’s mission to Gethen, a planet whose people have no fixed sex. Slow at first, then impossible to put down. The chapter on the ice is the best thing I have read this year."
+      },
+      {
+        "id": "b2",
+        "title": "Tomorrow, and Tomorrow, and Tomorrow",
+        "author": "Gabrielle Zevin",
+        "shelf": "reading",
+        "done": false,
+        "read": 96,
+        "pages": 416,
+        "color": "#D9653B",
+        "initials": "TT",
+        "note": "Two friends who make video games together, over thirty years. Recommended by Ana."
+      },
+      {
+        "id": "b3",
+        "title": "Klara and the Sun",
+        "author": "Kazuo Ishiguro",
+        "shelf": "reading",
+        "done": false,
+        "read": 40,
+        "pages": 307,
+        "color": "#E0A526",
+        "initials": "KS",
+        "note": "An Artificial Friend watches the world from a shop window."
+      },
+      {
+        "id": "b4",
+        "title": "Project Hail Mary",
+        "author": "Andy Weir",
+        "shelf": "reading",
+        "done": true,
+        "read": 476,
+        "pages": 476,
+        "color": "#2F8F83",
+        "initials": "PH",
+        "note": "Finished on the train. Rocky is the best."
+      },
+      {
+        "id": "b5",
+        "title": "The Overstory",
+        "author": "Richard Powers",
+        "shelf": "wishlist",
+        "done": false,
+        "read": 0,
+        "pages": 502,
+        "color": "#4E7A3A",
+        "initials": "TO",
+        "note": "Long, but everyone says it is worth it."
+      },
+      {
+        "id": "b6",
+        "title": "Sea of Tranquility",
+        "author": "Emily St. John Mandel",
+        "shelf": "wishlist",
+        "done": false,
+        "read": 0,
+        "pages": 255,
+        "color": "#3D6FB6",
+        "initials": "ST",
+        "note": ""
+      }
+    ],
+    "shelves": [
+      {
+        "id": "all",
+        "label": "All books",
+        "icon": "▤"
+      },
+      {
+        "id": "reading",
+        "label": "Reading",
+        "icon": "◔"
+      },
+      {
+        "id": "wishlist",
+        "label": "Wishlist",
+        "icon": "☆"
+      },
+      {
+        "id": "finished",
+        "label": "Finished",
+        "icon": "✓"
+      }
+    ]
+  },
+  "root": {
+    "type": "stack",
+    "direction": "row",
+    "flex": 1,
+    "children": [
+      {
+        "type": "stack",
+        "width": 270,
+        "paddingTop": 12,
+        "background": "surface",
+        "visible": {
+          "path": "screen.size",
+          "equals": "regular"
+        },
+        "children": [
+          {
+            "type": "stack",
+            "gap": 4,
+            "paddingX": 10,
+            "children": [
+              {
+                "type": "stack",
+                "gap": 2,
+                "paddingX": 14,
+                "paddingBottom": 10,
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Library",
+                    "variant": "title"
+                  },
+                  {
+                    "type": "text",
+                    "value": "{{state.books | count}} books · goal {{state.goal}} this year",
+                    "variant": "caption",
+                    "lines": 1,
+                    "shrink": 0.8
+                  }
+                ]
+              },
+              {
+                "type": "list",
+                "items": "state.shelves",
+                "gap": 2,
+                "template": {
+                  "type": "stack",
+                  "children": [
+                    {
+                      "type": "stack",
+                      "direction": "row",
+                      "align": "center",
+                      "gap": 12,
+                      "paddingX": 14,
+                      "minHeight": 46,
+                      "radius": 12,
+                      "background": "rgba(157,140,255,0.18)",
+                      "visible": {
+                        "path": "item.id",
+                        "equals": {
+                          "$": "state.shelf"
+                        }
+                      },
+                      "id": "shelf.on.{{item.id}}",
+                      "action": [
+                        {
+                          "type": "set",
+                          "path": "state.shelf",
+                          "value": {
+                            "$": "item.id"
+                          }
+                        },
+                        {
+                          "type": "set",
+                          "path": "state.route",
+                          "value": "list"
+                        }
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "{{item.icon}}",
+                          "size": 17,
+                          "color": "accent",
+                          "width": 24,
+                          "align": "center"
+                        },
+                        {
+                          "type": "text",
+                          "value": "{{item.label}}",
+                          "variant": "body",
+                          "weight": "semibold",
+                          "flex": 1,
+                          "lines": 1,
+                          "font": "Inter",
+                          "color": "accent"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "stack",
+                      "direction": "row",
+                      "align": "center",
+                      "gap": 12,
+                      "paddingX": 14,
+                      "minHeight": 46,
+                      "radius": 12,
+                      "background": "transparent",
+                      "visible": {
+                        "path": "item.id",
+                        "notEquals": {
+                          "$": "state.shelf"
+                        }
+                      },
+                      "id": "shelf.{{item.id}}",
+                      "action": [
+                        {
+                          "type": "set",
+                          "path": "state.shelf",
+                          "value": {
+                            "$": "item.id"
+                          }
+                        },
+                        {
+                          "type": "set",
+                          "path": "state.route",
+                          "value": "list"
+                        }
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "{{item.icon}}",
+                          "size": 17,
+                          "color": "muted",
+                          "width": 24,
+                          "align": "center"
+                        },
+                        {
+                          "type": "text",
+                          "value": "{{item.label}}",
+                          "variant": "body",
+                          "weight": "regular",
+                          "flex": 1,
+                          "lines": 1,
+                          "font": "Inter"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "stack",
+                "gap": 8,
+                "padding": 14,
+                "marginTop": 16,
+                "background": "background",
+                "radius": 14,
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Yearly goal",
+                    "variant": "label"
+                  },
+                  {
+                    "type": "progress",
+                    "value": "{{state.books | countTrue:done}}",
+                    "max": "{{state.goal}}"
+                  },
+                  {
+                    "type": "text",
+                    "value": "{{state.books | countTrue:done}} of {{state.goal}} finished",
+                    "variant": "caption"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "screens",
+        "bind": "state.route",
+        "flex": 1,
+        "transition": "slide",
+        "screens": [
+          {
+            "id": "list",
+            "node": {
+              "type": "stack",
+              "flex": 1,
+              "children": [
+                {
+                  "type": "stack",
+                  "direction": "row",
+                  "align": "center",
+                  "gap": 8,
+                  "paddingX": 16,
+                  "paddingY": 8,
+                  "children": [
+                    {
+                      "type": "button",
+                      "id": "nav.menu",
+                      "label": "",
+                      "icon": "☰",
+                      "variant": "ghost",
+                      "color": "text",
+                      "action": {
+                        "type": "set",
+                        "path": "state.drawer",
+                        "value": true
+                      },
+                      "visible": {
+                        "path": "screen.size",
+                        "equals": "compact"
+                      }
+                    },
+                    {
+                      "type": "stack",
+                      "flex": 1,
+                      "gap": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "Reading dashboard",
+                          "variant": "title",
+                          "lines": 1,
+                          "shrink": 0.7
+                        },
+                        {
+                          "type": "text",
+                          "value": "{{state.books | countFalse:done}} to read · {{state.books | countTrue:done}} finished",
+                          "variant": "caption",
+                          "lines": 1,
+                          "font": "Inter"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "button",
+                      "id": "book.add",
+                      "label": "Add",
+                      "icon": "+",
+                      "size": "sm",
+                      "action": {
+                        "type": "set",
+                        "path": "state.adding",
+                        "value": true
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "scroll",
+                  "flex": 1,
+                  "paddingX": 16,
+                  "paddingTop": 8,
+                  "paddingBottom": 96,
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "stack",
+                      "direction": "row",
+                      "wrap": true,
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "stack",
+                          "id": "stats.books",
+                          "flex": 1,
+                          "minWidth": 150,
+                          "padding": 16,
+                          "gap": 4,
+                          "background": "surface",
+                          "radius": 18,
+                          "borderWidth": 1,
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "Books",
+                              "variant": "label",
+                              "lines": 1
+                            },
+                            {
+                              "type": "text",
+                              "value": "{{state.books | count}}",
+                              "size": 34,
+                              "weight": "bold",
+                              "lines": 1,
+                              "shrink": 0.5
+                            },
+                            {
+                              "type": "text",
+                              "value": "across {{state.shelves | count}} shelves",
+                              "variant": "caption",
+                              "lines": 1,
+                              "truncate": "tail"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "stack",
+                          "id": "stats.done",
+                          "flex": 1,
+                          "minWidth": 150,
+                          "padding": 16,
+                          "gap": 4,
+                          "background": "surface",
+                          "radius": 18,
+                          "borderWidth": 1,
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "Finished",
+                              "variant": "label",
+                              "lines": 1
+                            },
+                            {
+                              "type": "text",
+                              "value": "{{state.books | countTrue:done}}",
+                              "size": 34,
+                              "weight": "bold",
+                              "lines": 1,
+                              "shrink": 0.5
+                            },
+                            {
+                              "type": "text",
+                              "value": "goal {{state.goal}} this year",
+                              "variant": "caption",
+                              "lines": 1,
+                              "truncate": "tail"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "stack",
+                          "id": "stats.pages",
+                          "flex": 1,
+                          "minWidth": 150,
+                          "padding": 16,
+                          "gap": 4,
+                          "background": "surface",
+                          "radius": 18,
+                          "borderWidth": 1,
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "Pages read",
+                              "variant": "label",
+                              "lines": 1
+                            },
+                            {
+                              "type": "text",
+                              "value": "{{state.books | sum:read}}",
+                              "size": 34,
+                              "weight": "bold",
+                              "lines": 1,
+                              "shrink": 0.5
+                            },
+                            {
+                              "type": "text",
+                              "value": "of {{state.books | sum:pages}} on your shelves",
+                              "variant": "caption",
+                              "lines": 1,
+                              "truncate": "tail"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "stack",
+                          "flex": 1,
+                          "minWidth": 150,
+                          "padding": 16,
+                          "gap": 4,
+                          "background": "surface",
+                          "radius": 18,
+                          "borderWidth": 1,
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "Goal",
+                              "variant": "label"
+                            },
+                            {
+                              "type": "progress",
+                              "value": "{{state.books | countTrue:done}}",
+                              "max": "{{state.goal}}",
+                              "thickness": 10,
+                              "marginTop": 10
+                            },
+                            {
+                              "type": "text",
+                              "value": "{{state.books | countTrue:done}} / {{state.goal}} books",
+                              "variant": "caption",
+                              "marginTop": 6
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "input",
+                      "id": "search",
+                      "bind": "state.query",
+                      "placeholder": "Search titles"
+                    },
+                    {
+                      "type": "stack",
+                      "direction": "row",
+                      "align": "center",
+                      "gap": 8,
+                      "marginTop": 4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "{{state.shelf | upper}}",
+                          "variant": "label",
+                          "flex": 1
+                        },
+                        {
+                          "type": "text",
+                          "value": "Tap a book for details",
+                          "variant": "caption",
+                          "lines": 1,
+                          "truncate": "tail"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "list",
+                      "items": "state.books",
+                      "gap": 10,
+                      "where": {
+                        "all": [
+                          {
+                            "path": "item.title",
+                            "contains": {
+                              "$": "state.query"
+                            }
+                          },
+                          {
+                            "any": [
+                              {
+                                "path": "state.shelf",
+                                "equals": "all"
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "path": "state.shelf",
+                                    "equals": "finished"
+                                  },
+                                  {
+                                    "path": "item.done",
+                                    "truthy": true
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "path": "item.shelf",
+                                    "equals": {
+                                      "$": "state.shelf"
+                                    }
+                                  },
+                                  {
+                                    "path": "item.done",
+                                    "truthy": false
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "template": {
+                        "type": "stack",
+                        "direction": "row",
+                        "align": "center",
+                        "gap": 14,
+                        "padding": 12,
+                        "background": "surface",
+                        "radius": 16,
+                        "borderWidth": 1,
+                        "id": "book.{{item.id}}",
+                        "action": [
+                          {
+                            "type": "set",
+                            "path": "state.selected",
+                            "value": {
+                              "$": "item.id"
+                            }
+                          },
+                          {
+                            "type": "set",
+                            "path": "state.route",
+                            "value": "book"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "stack",
+                            "width": 52,
+                            "height": 72,
+                            "radius": 8,
+                            "background": "{{item.color}}",
+                            "align": "center",
+                            "justify": "center",
+                            "children": [
+                              {
+                                "type": "text",
+                                "value": "{{item.initials}}",
+                                "color": "#FFFFFF",
+                                "weight": "bold",
+                                "size": 15,
+                                "font": "Inter"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "stack",
+                            "flex": 1,
+                            "gap": 2,
+                            "children": [
+                              {
+                                "type": "text",
+                                "value": "{{item.title}}",
+                                "variant": "headline",
+                                "lines": 1,
+                                "truncate": "tail"
+                              },
+                              {
+                                "type": "text",
+                                "value": "{{item.author}}",
+                                "variant": "caption",
+                                "lines": 1,
+                                "font": "Inter"
+                              },
+                              {
+                                "type": "stack",
+                                "direction": "row",
+                                "align": "center",
+                                "gap": 8,
+                                "marginTop": 6,
+                                "visible": {
+                                  "path": "item.done",
+                                  "truthy": false
+                                },
+                                "children": [
+                                  {
+                                    "type": "progress",
+                                    "value": "{{item.read}}",
+                                    "max": "{{item.pages}}",
+                                    "flex": 1,
+                                    "thickness": 5
+                                  },
+                                  {
+                                    "type": "text",
+                                    "value": "{{item.read}}/{{item.pages}}",
+                                    "variant": "caption",
+                                    "font": "Inter",
+                                    "size": 12
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "badge",
+                                "label": "Finished",
+                                "tone": "success",
+                                "marginTop": 6,
+                                "visible": {
+                                  "path": "item.done",
+                                  "truthy": true
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "menu",
+                            "id": "more.{{item.id}}",
+                            "icon": "⋯",
+                            "items": [
+                              {
+                                "id": "open.{{item.id}}",
+                                "label": "Open",
+                                "icon": "↗",
+                                "action": [
+                                  {
+                                    "type": "set",
+                                    "path": "state.selected",
+                                    "value": {
+                                      "$": "item.id"
+                                    }
+                                  },
+                                  {
+                                    "type": "set",
+                                    "path": "state.route",
+                                    "value": "book"
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "finish.{{item.id}}",
+                                "label": "Mark finished",
+                                "icon": "✓",
+                                "action": [
+                                  {
+                                    "type": "set",
+                                    "path": "item.done",
+                                    "value": true
+                                  },
+                                  {
+                                    "type": "set",
+                                    "path": "item.read",
+                                    "value": {
+                                      "$": "item.pages"
+                                    }
+                                  },
+                                  {
+                                    "type": "toast",
+                                    "message": "Finished “{{item.title}}”"
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "wish.{{item.id}}",
+                                "label": "Move to Wishlist",
+                                "icon": "☆",
+                                "action": [
+                                  {
+                                    "type": "set",
+                                    "path": "item.shelf",
+                                    "value": "wishlist"
+                                  },
+                                  {
+                                    "type": "toast",
+                                    "message": "Moved to Wishlist"
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "remove.{{item.id}}",
+                                "label": "Remove…",
+                                "icon": "✕",
+                                "tone": "danger",
+                                "action": [
+                                  {
+                                    "type": "set",
+                                    "path": "state.selected",
+                                    "value": {
+                                      "$": "item.id"
+                                    }
+                                  },
+                                  {
+                                    "type": "set",
+                                    "path": "state.pendingTitle",
+                                    "value": {
+                                      "$": "item.title"
+                                    }
+                                  },
+                                  {
+                                    "type": "set",
+                                    "path": "state.confirm",
+                                    "value": true
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "empty": {
+                        "type": "stack",
+                        "padding": 28,
+                        "align": "center",
+                        "gap": 4,
+                        "children": [
+                          {
+                            "type": "text",
+                            "value": "No books here",
+                            "variant": "headline"
+                          },
+                          {
+                            "type": "text",
+                            "value": "Try another shelf or clear the search.",
+                            "variant": "caption"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "maxWidth": 900
+                }
+              ]
+            }
+          },
+          {
+            "id": "book",
+            "node": {
+              "type": "list",
+              "items": "state.books",
+              "flex": 1,
+              "where": {
+                "path": "item.id",
+                "equals": {
+                  "$": "state.selected"
+                }
+              },
+              "template": {
+                "type": "stack",
+                "flex": 1,
+                "children": [
+                  {
+                    "type": "stack",
+                    "direction": "row",
+                    "align": "center",
+                    "paddingX": 8,
+                    "children": [
+                      {
+                        "type": "button",
+                        "id": "detail.back",
+                        "label": "Library",
+                        "icon": "‹",
+                        "variant": "ghost",
+                        "action": {
+                          "type": "set",
+                          "path": "state.route",
+                          "value": "list"
+                        }
+                      },
+                      {
+                        "type": "spacer"
+                      },
+                      {
+                        "type": "menu",
+                        "id": "detail.more",
+                        "icon": "⋯",
+                        "items": [
+                          {
+                            "id": "detail.wish",
+                            "label": "Move to Wishlist",
+                            "icon": "☆",
+                            "action": [
+                              {
+                                "type": "set",
+                                "path": "item.shelf",
+                                "value": "wishlist"
+                              },
+                              {
+                                "type": "toast",
+                                "message": "Moved to Wishlist"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "detail.remove",
+                            "label": "Remove…",
+                            "icon": "✕",
+                            "tone": "danger",
+                            "action": [
+                              {
+                                "type": "set",
+                                "path": "state.pendingTitle",
+                                "value": {
+                                  "$": "item.title"
+                                }
+                              },
+                              {
+                                "type": "set",
+                                "path": "state.confirm",
+                                "value": true
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "scroll",
+                    "flex": 1,
+                    "paddingX": 20,
+                    "paddingBottom": 110,
+                    "gap": 18,
+                    "maxWidth": 760,
+                    "children": [
+                      {
+                        "type": "stack",
+                        "direction": "row",
+                        "gap": 16,
+                        "align": "start",
+                        "children": [
+                          {
+                            "type": "stack",
+                            "width": 96,
+                            "height": 136,
+                            "radius": 12,
+                            "background": "{{item.color}}",
+                            "align": "center",
+                            "justify": "center",
+                            "shadow": "lifted",
+                            "children": [
+                              {
+                                "type": "text",
+                                "value": "{{item.initials}}",
+                                "color": "#FFFFFF",
+                                "weight": "bold",
+                                "size": 26,
+                                "font": "Inter"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "stack",
+                            "flex": 1,
+                            "gap": 4,
+                            "children": [
+                              {
+                                "type": "text",
+                                "value": "{{item.title}}",
+                                "variant": "title"
+                              },
+                              {
+                                "type": "text",
+                                "value": "{{item.author}}",
+                                "variant": "callout",
+                                "color": "muted",
+                                "font": "Inter"
+                              },
+                              {
+                                "type": "badge",
+                                "label": "{{item.shelf | upper}}",
+                                "tone": "accent",
+                                "marginTop": 6
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "section",
+                        "title": "Progress",
+                        "caption": "{{item.read}} of {{item.pages}} pages",
+                        "trailing": {
+                          "type": "badge",
+                          "label": "Done",
+                          "tone": "success",
+                          "visible": {
+                            "path": "item.done",
+                            "truthy": true
+                          }
+                        },
+                        "children": [
+                          {
+                            "type": "progress",
+                            "value": "{{item.read}}",
+                            "max": "{{item.pages}}",
+                            "thickness": 8
+                          },
+                          {
+                            "type": "stack",
+                            "direction": "row",
+                            "align": "center",
+                            "gap": 14,
+                            "children": [
+                              {
+                                "type": "button",
+                                "id": "detail.pages",
+                                "label": "+ 20 pages",
+                                "size": "sm",
+                                "variant": "secondary",
+                                "action": [
+                                  {
+                                    "type": "increment",
+                                    "path": "item.read",
+                                    "by": 20
+                                  },
+                                  {
+                                    "type": "sequence",
+                                    "when": {
+                                      "path": "item.read",
+                                      "gte": {
+                                        "$": "item.pages"
+                                      }
+                                    },
+                                    "actions": [
+                                      {
+                                        "type": "set",
+                                        "path": "item.read",
+                                        "value": {
+                                          "$": "item.pages"
+                                        }
+                                      },
+                                      {
+                                        "type": "set",
+                                        "path": "item.done",
+                                        "value": true
+                                      },
+                                      {
+                                        "type": "toast",
+                                        "message": "Finished! 🎉"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "checkbox",
+                                "id": "detail.done",
+                                "bind": "item.done",
+                                "label": "Finished",
+                                "flex": 1
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "section",
+                        "title": "Notes",
+                        "children": [
+                          {
+                            "type": "text",
+                            "value": "{{item.note | default:No notes yet.}}",
+                            "variant": "body"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "drawer",
+        "open": "state.drawer",
+        "side": "left",
+        "children": [
+          {
+            "type": "stack",
+            "gap": 4,
+            "paddingX": 10,
+            "children": [
+              {
+                "type": "stack",
+                "gap": 2,
+                "paddingX": 14,
+                "paddingBottom": 10,
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Library",
+                    "variant": "title"
+                  },
+                  {
+                    "type": "text",
+                    "value": "{{state.books | count}} books · goal {{state.goal}} this year",
+                    "variant": "caption",
+                    "lines": 1,
+                    "shrink": 0.8
+                  }
+                ]
+              },
+              {
+                "type": "list",
+                "items": "state.shelves",
+                "gap": 2,
+                "template": {
+                  "type": "stack",
+                  "children": [
+                    {
+                      "type": "stack",
+                      "direction": "row",
+                      "align": "center",
+                      "gap": 12,
+                      "paddingX": 14,
+                      "minHeight": 46,
+                      "radius": 12,
+                      "background": "rgba(157,140,255,0.18)",
+                      "visible": {
+                        "path": "item.id",
+                        "equals": {
+                          "$": "state.shelf"
+                        }
+                      },
+                      "id": "shelf.on.{{item.id}}",
+                      "action": [
+                        {
+                          "type": "set",
+                          "path": "state.shelf",
+                          "value": {
+                            "$": "item.id"
+                          }
+                        },
+                        {
+                          "type": "set",
+                          "path": "state.route",
+                          "value": "list"
+                        },
+                        {
+                          "type": "set",
+                          "path": "state.drawer",
+                          "value": false
+                        }
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "{{item.icon}}",
+                          "size": 17,
+                          "color": "accent",
+                          "width": 24,
+                          "align": "center"
+                        },
+                        {
+                          "type": "text",
+                          "value": "{{item.label}}",
+                          "variant": "body",
+                          "weight": "semibold",
+                          "flex": 1,
+                          "lines": 1,
+                          "font": "Inter",
+                          "color": "accent"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "stack",
+                      "direction": "row",
+                      "align": "center",
+                      "gap": 12,
+                      "paddingX": 14,
+                      "minHeight": 46,
+                      "radius": 12,
+                      "background": "transparent",
+                      "visible": {
+                        "path": "item.id",
+                        "notEquals": {
+                          "$": "state.shelf"
+                        }
+                      },
+                      "id": "shelf.{{item.id}}",
+                      "action": [
+                        {
+                          "type": "set",
+                          "path": "state.shelf",
+                          "value": {
+                            "$": "item.id"
+                          }
+                        },
+                        {
+                          "type": "set",
+                          "path": "state.route",
+                          "value": "list"
+                        },
+                        {
+                          "type": "set",
+                          "path": "state.drawer",
+                          "value": false
+                        }
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "{{item.icon}}",
+                          "size": 17,
+                          "color": "muted",
+                          "width": 24,
+                          "align": "center"
+                        },
+                        {
+                          "type": "text",
+                          "value": "{{item.label}}",
+                          "variant": "body",
+                          "weight": "regular",
+                          "flex": 1,
+                          "lines": 1,
+                          "font": "Inter"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "stack",
+                "gap": 8,
+                "padding": 14,
+                "marginTop": 16,
+                "background": "background",
+                "radius": 14,
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Yearly goal",
+                    "variant": "label"
+                  },
+                  {
+                    "type": "progress",
+                    "value": "{{state.books | countTrue:done}}",
+                    "max": "{{state.goal}}"
+                  },
+                  {
+                    "type": "text",
+                    "value": "{{state.books | countTrue:done}} of {{state.goal}} finished",
+                    "variant": "caption"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "sheet",
+        "open": "state.adding",
+        "title": "Add a book",
+        "children": [
+          {
+            "type": "input",
+            "id": "add.title",
+            "bind": "state.draft.title",
+            "placeholder": "Title",
+            "label": "Title"
+          },
+          {
+            "type": "input",
+            "id": "add.author",
+            "bind": "state.draft.author",
+            "placeholder": "Author",
+            "label": "Author"
+          },
+          {
+            "type": "segmented",
+            "id": "add.shelf",
+            "bind": "state.draft.shelf",
+            "options": [
+              {
+                "label": "Reading",
+                "value": "reading"
+              },
+              {
+                "label": "Wishlist",
+                "value": "wishlist"
+              }
+            ]
+          },
+          {
+            "type": "stack",
+            "direction": "row",
+            "gap": 12,
+            "marginTop": 4,
+            "children": [
+              {
+                "type": "button",
+                "id": "add.cancel",
+                "label": "Cancel",
+                "variant": "secondary",
+                "flex": 1,
+                "full": true,
+                "action": {
+                  "type": "set",
+                  "path": "state.adding",
+                  "value": false
+                }
+              },
+              {
+                "type": "button",
+                "id": "add.save",
+                "label": "Save book",
+                "flex": 1,
+                "full": true,
+                "disabled": {
+                  "path": "state.draft.title",
+                  "empty": true
+                },
+                "action": [
+                  {
+                    "type": "append",
+                    "path": "state.books",
+                    "value": {
+                      "id": {
+                        "$fn": "id"
+                      },
+                      "title": {
+                        "$": "state.draft.title"
+                      },
+                      "author": {
+                        "$": "state.draft.author"
+                      },
+                      "shelf": {
+                        "$": "state.draft.shelf"
+                      },
+                      "done": false,
+                      "read": 0,
+                      "pages": 320,
+                      "color": "#B5487A",
+                      "initials": "NB",
+                      "note": ""
+                    }
+                  },
+                  {
+                    "type": "set",
+                    "path": "state.draft",
+                    "value": {
+                      "title": "",
+                      "author": "",
+                      "shelf": "reading"
+                    }
+                  },
+                  {
+                    "type": "set",
+                    "path": "state.adding",
+                    "value": false
+                  },
+                  {
+                    "type": "set",
+                    "path": "state.shelf",
+                    "value": "all"
+                  },
+                  {
+                    "type": "toast",
+                    "message": "Added to your library"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "dialog",
+        "open": "state.confirm",
+        "title": "Remove this book?",
+        "message": "“{{state.pendingTitle}}” and its notes will be removed from your library.",
+        "actions": [
+          {
+            "id": "dialog.cancel",
+            "label": "Cancel",
+            "variant": "secondary"
+          },
+          {
+            "id": "dialog.remove",
+            "label": "Remove",
+            "tone": "danger",
+            "action": [
+              {
+                "type": "remove",
+                "path": "state.books",
+                "where": {
+                  "path": "item.id",
+                  "equals": {
+                    "$": "state.selected"
+                  }
+                }
+              },
+              {
+                "type": "set",
+                "path": "state.route",
+                "value": "list"
+              },
+              {
+                "type": "toast",
+                "message": "Removed"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

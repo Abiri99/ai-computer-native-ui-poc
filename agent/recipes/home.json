@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "id": "home",
+  "title": "Home",
+  "stateVersion": 1,
+  "theme": {
+    "scheme": "light",
+    "background": "#F6F5F2",
+    "surface": "#FFFFFF",
+    "text": "#18181B",
+    "muted": "#71717A",
+    "accent": "#6D5DF6",
+    "border": "#E7E5E1",
+    "radius": 14
+  },
+  "state": {},
+  "root": {
+    "type": "stack",
+    "paddingX": 20,
+    "gap": 24,
+    "children": [
+      {
+        "type": "stack",
+        "gap": 4,
+        "children": [
+          {
+            "type": "text",
+            "value": "Mana",
+            "variant": "label"
+          },
+          {
+            "type": "text",
+            "value": "Good morning, Sam",
+            "variant": "display"
+          }
+        ]
+      },
+      {
+        "type": "stack",
+        "padding": 22,
+        "gap": 10,
+        "background": "surface",
+        "radius": 20,
+        "borderWidth": 1,
+        "children": [
+          {
+            "type": "text",
+            "value": "✦",
+            "size": 28,
+            "color": "accent"
+          },
+          {
+            "type": "text",
+            "value": "Nothing here yet",
+            "variant": "headline"
+          },
+          {
+            "type": "text",
+            "value": "This space is built by the agent. Describe a mini app or a change, and the UI updates here in a few seconds, with no app update.",
+            "variant": "callout",
+            "color": "muted"
+          },
+          {
+            "type": "stack",
+            "gap": 6,
+            "marginTop": 6,
+            "children": [
+              {
+                "type": "text",
+                "value": "Try",
+                "variant": "label"
+              },
+              {
+                "type": "text",
+                "value": "“Build me a reading list with shelves”",
+                "variant": "callout"
+              },
+              {
+                "type": "text",
+                "value": "“Make it a dark dashboard”",
+                "variant": "callout"
+              },
+              {
+                "type": "text",
+                "value": "“Track my reading progress”",
+                "variant": "callout"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

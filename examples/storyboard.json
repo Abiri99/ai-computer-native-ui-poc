@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "id": "storyboard",
+  "title": "First Light",
+  "stateVersion": 1,
+  "theme": {
+    "scheme": "light",
+    "background": "#F4F0E6",
+    "surface": "#FFFCF5",
+    "text": "#25211B",
+    "muted": "#7B7365",
+    "accent": "#8A3B2E",
+    "accentText": "#FFFFFF",
+    "border": "#E3DACA",
+    "font": "serif",
+    "radius": 12
+  },
+  "state": {
+    "selected": "s1",
+    "shots": [
+      {
+        "id": "s1",
+        "n": 1,
+        "title": "Sea at dawn",
+        "lens": "24mm · wide",
+        "secs": 5,
+        "tone": "#5B7DB1",
+        "x": 16,
+        "y": 20
+      },
+      {
+        "id": "s2",
+        "n": 2,
+        "title": "Keeper climbs the stairs",
+        "lens": "35mm · medium",
+        "secs": 4,
+        "tone": "#9C6B3E",
+        "x": 184,
+        "y": 20
+      },
+      {
+        "id": "s3",
+        "n": 3,
+        "title": "Lamp ignites",
+        "lens": "85mm · close-up",
+        "secs": 3,
+        "tone": "#C8913A",
+        "x": 16,
+        "y": 168
+      },
+      {
+        "id": "s4",
+        "n": 4,
+        "title": "Beam sweeps the water",
+        "lens": "24mm · wide",
+        "secs": 6,
+        "tone": "#3E7A72",
+        "x": 184,
+        "y": 168
+      }
+    ]
+  },
+  "root": {
+    "type": "stack",
+    "paddingX": 16,
+    "gap": 16,
+    "children": [
+      {
+        "type": "stack",
+        "gap": 2,
+        "paddingX": 4,
+        "children": [
+          {
+            "type": "text",
+            "variant": "label",
+            "value": "Storyboard"
+          },
+          {
+            "type": "text",
+            "variant": "title",
+            "value": "First Light"
+          },
+          {
+            "type": "text",
+            "variant": "caption",
+            "value": "{{state.shots | count}} shots · {{state.shots | sum:secs}} seconds. Drag cards to rearrange; the running order below follows their height on the board."
+          }
+        ]
+      },
+      {
+        "type": "board",
+        "items": "state.shots",
+        "as": "shot",
+        "height": 330,
+        "cardWidth": 156,
+        "grid": 4,
+        "gridLines": true,
+        "background": "#FBF7EE",
+        "onTap": {
+          "type": "set",
+          "path": "state.selected",
+          "value": {
+            "$": "shot.id"
+          }
+        },
+        "template": {
+          "type": "stack",
+          "background": "surface",
+          "radius": 10,
+          "borderWidth": 1,
+          "borderColor": "border",
+          "children": [
+            {
+              "type": "stack",
+              "height": 54,
+              "background": "{{shot.tone}}",
+              "radius": 9,
+              "padding": 8,
+              "justify": "end",
+              "children": [
+                {
+                  "type": "text",
+                  "variant": "label",
+                  "color": "#FFFFFF",
+                  "value": "Shot {{shot.n}}"
+                }
+              ]
+            },
+            {
+              "type": "stack",
+              "padding": 10,
+              "gap": 3,
+              "children": [
+                {
+                  "type": "text",
+                  "variant": "callout",
+                  "weight": "semibold",
+                  "lines": 2,
+                  "value": "{{shot.title}}"
+                },
+                {
+                  "type": "text",
+                  "variant": "caption",
+                  "value": "{{shot.lens}} · {{shot.secs}}s"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "stack",
+        "gap": 8,
+        "paddingX": 4,
+        "children": [
+          {
+            "type": "text",
+            "variant": "label",
+            "value": "Running order"
+          },
+          {
+            "type": "list",
+            "items": "state.shots",
+            "sortBy": {
+              "field": "y"
+            },
+            "separator": true,
+            "background": "surface",
+            "radius": 12,
+            "borderWidth": 1,
+            "paddingX": 14,
+            "template": {
+              "type": "stack",
+              "direction": "row",
+              "align": "center",
+              "gap": 12,
+              "paddingY": 11,
+              "action": {
+                "type": "set",
+                "path": "state.selected",
+                "value": {
+                  "$": "item.id"
+                }
+              },
+              "children": [
+                {
+                  "type": "stack",
+                  "width": 10,
+                  "height": 10,
+                  "radius": 5,
+                  "background": "{{item.tone}}"
+                },
+                {
+                  "type": "text",
+                  "flex": 1,
+                  "variant": "callout",
+                  "value": "{{item.title}}"
+                },
+                {
+                  "type": "text",
+                  "variant": "caption",
+                  "value": "{{item.secs}}s"
+                },
+                {
+                  "type": "badge",
+                  "tone": "accent",
+                  "label": "selected",
+                  "visible": {
+                    "path": "item.id",
+                    "equals": {
+                      "$": "state.selected"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
