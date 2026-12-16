@@ -1,8 +1,8 @@
-# Mana Native UI (proof of concept)
+# AI Computer Native UI (proof of concept)
 
 A React Native app that renders generated UI **natively, without a WebView**, and updates it live. The screen is a JSON file (`ui/surface.json`). Edit it (or ask Claude to), and the app on the iOS simulator or Android emulator changes within a second while keeping its state.
 
-It tests one question from the Mana Mobile proposal: can Mana describe new screens and behaviors as data, and have a shipped native renderer show them well, without an app release?
+It tests one question: can an AI-driven app describe new screens and behaviors as data, and have a shipped native renderer show them well, without an app release?
 
 ## Run it on your Mac
 
@@ -70,6 +70,6 @@ python3 scripts/compose_video.py   # build demo-out/demo.mp4 from the recording 
 
 ## What this proves, and what it doesn't
 
-If generated screens consistently look right and behave correctly on both emulators, it shows that Mana can drive native mobile UI from data that updates without a release, and that a model can author it reliably from a spec.
+If generated screens consistently look right and behave correctly on both emulators, it shows that an app can drive native mobile UI from data that updates without a release, and that a model can author it reliably from a spec.
 
-It does not yet show: parity with Mana's existing React UserDivs (those keep running in a WebView), reading and writing real workspace data with permissions, offline behavior, performance on real devices with large surfaces, full accessibility, or App Store review of the final distribution model. Those are the next tests.
+It does not yet show: parity with an existing web-based UI (which would keep running in a WebView), reading and writing real workspace data with permissions, offline behavior, performance on real devices with large surfaces, full accessibility, or App Store review of the final distribution model. Those are the next tests.
